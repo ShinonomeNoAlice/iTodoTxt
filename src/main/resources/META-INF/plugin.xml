@@ -1,0 +1,45 @@
+<!-- 插件配置文件。 更多: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>iTodoTxt</id>
+    <name>ITodoTxt</name>
+    <version>1.0.0</version>
+    <vendor url="https://www.8443.host" email="yahocen@hotmail.com">Yahocen</vendor>
+
+    <!-- 插件的兼容基于IntelliJ的IDE版本范围。since-build(必填)：与插件兼容的最低 IDE 版本。 -->
+    <idea-version since-build="251"/>
+
+    <!-- 插件页面和IDE插件管理器上显示的插件的描述。
+         参考: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        一个用于在IntelliJ IDEA中管理todo.txt文件的插件。<br>
+        <em>直接在IDE中管理您的任务，并与Git版本控制集成。</em>
+    ]]></description>
+
+    <!-- 新功能,错误修复和最新插件版本提供的更改的简短摘要。 -->
+    <change-notes><![CDATA[
+        <ul>
+            <li>
+                <a href="https://github.com/yhc/iTodoTxt">GitHub</a>
+            </li>
+        </ul>
+    ]]></change-notes>
+
+    <!-- 产品和插件兼容性要求。
+         更多: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- 国际化 -->
+    <resource-bundle>messages.TodoTxtBundle</resource-bundle>
+
+    <!-- 插件定义的扩展点。插件自己窗口
+         更多: https://plugins.jetbrains.com/docs/intellij/plugin-extensions.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 注册窗口 -->
+        <toolWindow id="ITodoTxt" factoryClass="org.yhc.itodotxt.plugin.TodoToolWindowFactory" anchor="bottom" icon="org.yhc.itodotxt.plugin.TodoIcons.WINDOW"/>
+        <!-- 注册文件类型 -->
+        <fileType implementationClass="org.yhc.itodotxt.plugin.TodoTxtFileType" fieldName="INSTANCE" name="TODO_TEXT" language="TEXT" patterns="*.todo.txt"/>
+        <!-- 注册文件变化异步监听器 -->
+        <vfs.asyncListener implementation="org.yhc.itodotxt.event.MyAsyncFileListener"/>
+    </extensions>
+
+</idea-plugin>
