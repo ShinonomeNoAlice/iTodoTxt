@@ -9,18 +9,60 @@
     <idea-version since-build="251"/>
 
     <!-- 插件页面和IDE插件管理器上显示的插件的描述。
-         参考: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+        参考: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        一个用于在IntelliJ IDEA中管理todo.txt文件的插件。<br>
-        <em>直接在IDE中管理您的任务，并与Git版本控制集成。</em>
+        A plugin for managing todo.txt files directly within IntelliJ IDEA.<br>
+        <br>
+        This plugin provides a visual interface for working with todo.txt format files,
+        allowing you to easily manage your tasks without leaving your IDE. Key features include:
+        <ul>
+          <li>Visual editing of todo.txt files with a table-based interface</li>
+          <li>Task completion status management</li>
+          <li>Priority and context management</li>
+          <li>Advanced search and filtering capabilities</li>
+          <li>Task statistics and progress tracking</li>
+        </ul>
+        <br>
+        The todo.txt format is a simple and effective way to manage your tasks in a plain text file.
+        This plugin makes it even easier by providing a user-friendly interface while maintaining
+        full compatibility with the standard format.
+        <br>
+        <br>
+        一个用于在IntelliJ IDEA内直接管理todo.txt文件的插件。<br>
+        <br>
+        该插件提供了可视化的界面来处理todo.txt格式文件，
+        让您无需离开IDE即可轻松管理任务。主要功能包括：
+        <ul>
+          <li>基于表格界面的todo.txt文件可视化编辑</li>
+          <li>任务完成状态管理</li>
+          <li>优先级和上下文管理</li>
+          <li>高级搜索和过滤功能</li>
+          <li>任务统计和进度跟踪</li>
+        </ul>
+        <br>
+        todo.txt格式是一种在纯文本文件中管理任务的简单有效方法。
+        该插件通过提供用户友好的界面，同时保持与标准格式的完全兼容性，
+        使它变得更加容易使用。
     ]]></description>
 
     <!-- 新功能,错误修复和最新插件版本提供的更改的简短摘要。 -->
     <change-notes><![CDATA[
         <ul>
-            <li>
-                <a href="https://github.com/yhc/iTodoTxt">GitHub</a>
-            </li>
+            <li>Initial release of ITodoTxt plugin</li>
+            <li>Full support for todo.txt format parsing</li>
+            <li>Visual task management interface</li>
+            <li>Task completion and priority management</li>
+            <li>Basic search and filtering functionality</li>
+            <li>Integration with IntelliJ IDEA's file system</li>
+        </ul>
+        <br>
+        <ul>
+            <li>ITodoTxt插件的初始版本发布</li>
+            <li>完全支持todo.txt格式解析</li>
+            <li>可视化任务管理界面</li>
+            <li>任务完成和优先级管理</li>
+            <li>基本搜索和过滤功能</li>
+            <li>与IntelliJ IDEA文件系统的集成</li>
         </ul>
     ]]></change-notes>
 
