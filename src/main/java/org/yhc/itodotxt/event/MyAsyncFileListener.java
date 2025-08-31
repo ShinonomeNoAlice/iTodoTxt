@@ -22,23 +22,25 @@ public class MyAsyncFileListener implements AsyncFileListener {
 
     @Override
     public @Nullable ChangeApplier prepareChange(@NotNull List<? extends @NotNull VFileEvent> events) {
-        if(events.getFirst() instanceof VFileCreateEvent) {
-            return new AsyncFileListener.ChangeApplier(){
-                @Override
-                @SuppressWarnings("unchecked")
-                public void afterVfsChange() {
-                    addTodoToolWindow((List<VFileCreateEvent>) events);
-                }
-            };
-        }
-        if(events.getFirst() instanceof VFileDeleteEvent) {
-            return new AsyncFileListener.ChangeApplier(){
-                @Override
-                @SuppressWarnings("unchecked")
-                public void afterVfsChange() {
-                    removeTodoToolWindow((List<VFileDeleteEvent>) events);
-                }
-            };
+        if(events.getFirst().getRequestor() instanceof PsiManager) {
+            if(events.getFirst() instanceof VFileCreateEvent) {
+                return new AsyncFileListener.ChangeApplier(){
+                    @Override
+                    @SuppressWarnings("unchecked")
+                    public void afterVfsChange() {
+                        addTodoToolWindow((List<VFileCreateEvent>) events);
+                    }
+                };
+            }
+            if(events.getFirst() instanceof VFileDeleteEvent) {
+                return new AsyncFileListener.ChangeApplier(){
+                    @Override
+                    @SuppressWarnings("unchecked")
+                    public void afterVfsChange() {
+                        removeTodoToolWindow((List<VFileDeleteEvent>) events);
+                    }
+                };
+            }
         }
         return null;
     }
