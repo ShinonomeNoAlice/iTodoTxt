@@ -8,12 +8,13 @@ import com.intellij.psi.PsiManager;
 import com.intellij.ui.content.Content;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.yhc.itodotxt.util.Constant;
 import org.yhc.itodotxt.util.VFileUtil;
 
 import java.util.List;
 
 import static org.yhc.itodotxt.plugin.TodoToolWindowFactory.createTodoToolWindow;
-import static org.yhc.itodotxt.util.Constant.FILE_EXTENSION_FULL;
+import static org.yhc.itodotxt.util.Constant.isTodoTxtFileName;
 
 /**
  * @author Yahocen
@@ -50,8 +51,10 @@ public class MyAsyncFileListener implements AsyncFileListener {
         VFileUtil.findToolWindow(project).ifPresent(toolWindow -> {
             var contentManager = toolWindow.getContentManager();
             for (VFileEvent event : events) {
-                if(event.getPath().endsWith(FILE_EXTENSION_FULL)) {
-                    VFileUtil.findVirtualFile(event.getPath()).ifPresent(virtualFile -> {
+                var path = event.getPath();
+                var fileName = path.substring(path.lastIndexOf("/") + 1);
+                if (isTodoTxtFileName(fileName)) {
+                    VFileUtil.findVirtualFile(path).ifPresent(virtualFile -> {
                         createTodoToolWindow(virtualFile, contentManager);
                     });
                 }
@@ -63,9 +66,11 @@ public class MyAsyncFileListener implements AsyncFileListener {
         var project = ((PsiManager) events.getFirst().getRequestor()).getProject();
         VFileUtil.findToolWindow(project).ifPresent(toolWindow -> {
             var contentManager = toolWindow.getContentManager();
-            var delFileNames = events.stream().map(e -> e.getPath()
-                    .substring(e.getPath().lastIndexOf("/")+1)
-                    .replace(FILE_EXTENSION_FULL, "")).toList();
+            var delFileNames = events.stream()
+                    .map(e -> e.getPath().substring(e.getPath().lastIndexOf("/") + 1))
+                    .filter(Constant::isTodoTxtFileName)
+                    .map(Constant::getDisplayName)
+                    .toList();
             for (Content content : contentManager.getContents()) {
                 if(delFileNames.contains(content.getToolwindowTitle())) {
                     contentManager.removeContent(content, true);

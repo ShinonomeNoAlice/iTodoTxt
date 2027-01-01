@@ -79,7 +79,7 @@
         <!-- 注册窗口 -->
         <toolWindow id="ITodoTxt" factoryClass="org.yhc.itodotxt.plugin.TodoToolWindowFactory" anchor="bottom" icon="org.yhc.itodotxt.plugin.TodoIcons.WINDOW"/>
         <!-- 注册文件类型 -->
-        <fileType implementationClass="org.yhc.itodotxt.plugin.TodoTxtFileType" fieldName="INSTANCE" name="TODO_TEXT" language="TEXT" patterns="*.todo.txt"/>
+        <fileType implementationClass="org.yhc.itodotxt.plugin.TodoTxtFileType" fieldName="INSTANCE" name="TODO_TEXT" language="TEXT" patterns="todo.txt;*.todo.txt"/>
         <!-- 注册文件变化异步监听器 -->
         <vfs.asyncListener implementation="org.yhc.itodotxt.event.MyAsyncFileListener"/>
     </extensions>
