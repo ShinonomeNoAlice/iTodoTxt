@@ -2,8 +2,8 @@
 <idea-plugin>
     <id>iTodoTxt</id>
     <name>ITodoTxt</name>
-    <version>1.0.0</version>
-    <vendor url="https://www.8443.host" email="yahocen@hotmail.com">Yahocen</vendor>
+    <version>1.1-SNAPSHOT</version>
+    <vendor url="https://github.com/ShinonomeNoAlice/iTodoTxt">ShinonomeNoAlice</vendor>
 
     <!-- 插件的兼容基于IntelliJ的IDE版本范围。since-build(必填)：与插件兼容的最低 IDE 版本。 -->
     <idea-version since-build="251"/>
